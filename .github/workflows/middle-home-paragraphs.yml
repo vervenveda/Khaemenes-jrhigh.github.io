@@ -1,0 +1,21 @@
+name: Middle homepage public paragraph contract
+on:
+  pull_request:
+    paths:
+      - index.html
+      - tools/validate-middle-home-paragraphs.mjs
+      - .github/workflows/middle-home-paragraphs.yml
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tools/validate-middle-home-paragraphs.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paragraphs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/validate-middle-home-paragraphs.mjs
